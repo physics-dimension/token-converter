@@ -53,9 +53,18 @@ input[type=text] { width:55px; }
       <label>格式</label>
       <select id="inFmt"><option value="auto">自动检测</option><option value="codex">Codex auth.json</option><option value="cpa">CPA</option><option value="sub2api">Sub2API</option></select>
     </div>
-    <div class="file-zone" id="dropZone">
-      📁 拖拽 JSON 文件 / 文件夹到这里，或点击选择
-      <input type="file" id="fileInput" accept=".json" multiple webkitdirectory>
+    <div class="file-zone" id="dropZone" style="margin-bottom:6px;">
+      📁 拖拽 JSON 文件 / 文件夹到这里
+    </div>
+    <div class="btn-row" style="margin-bottom:8px;">
+      <label class="btn" style="cursor:pointer;display:inline-flex;align-items:center;gap:4px">
+        📄 选择文件
+        <input type="file" id="fileInput" accept=".json" multiple style="display:none">
+      </label>
+      <label class="btn" style="cursor:pointer;display:inline-flex;align-items:center;gap:4px">
+        📂 选择文件夹
+        <input type="file" id="folderInput" webkitdirectory style="display:none">
+      </label>
     </div>
     <div class="file-info" id="fileInfo"></div>
     <textarea id="inputArea" placeholder="粘贴 JSON 到此处&#10;或拖拽文件到上方区域..."></textarea>
@@ -300,6 +309,7 @@ $('downloadBtn').onclick=()=>{
   a.click(); URL.revokeObjectURL(a.href);
 };
 $('fileInput').onchange=e=>handleFiles(e.target.files);
+$('folderInput').onchange=e=>handleFiles(e.target.files);
 
 // Drop zone
 const dz=$('dropZone');
