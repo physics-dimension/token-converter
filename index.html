@@ -20,11 +20,14 @@ h1 { font-size:24px; margin-bottom:4px; }
 .b-out{ background:rgba(63,185,80,.15); color:var(--success); }
 textarea { flex:1; min-height:380px; background:#0d1117; border:1px solid var(--border); border-radius:8px; color:var(--text); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; padding:12px; resize:vertical; tab-size:2; }
 textarea:focus { outline:2px solid var(--primary); outline-offset:1px; }
-.btn-row { display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; }
-.btn { padding:7px 12px; border:1px solid var(--border); border-radius:6px; background:var(--panel); color:var(--text); cursor:pointer; font-size:12.5px; font-weight:600; transition:all .15s; }
-.btn:hover { border-color:var(--primary); }
+.btn-row { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+.btn { padding:8px 14px; border:1px solid var(--border); border-radius:6px; background:#21262d; color:var(--text); cursor:pointer; font-size:12.5px; font-weight:600; transition:all .15s; user-select:none; }
+.btn:hover { background:#30363d; border-color:var(--primary); color:#fff; transform:translateY(-1px); box-shadow:0 2px 8px rgba(88,166,255,.2); }
+.btn:active { transform:translateY(0); box-shadow:none; }
 .btn.ac { background:var(--primary); color:#fff; border-color:var(--primary); }
+.btn.ac:hover { background:#79c0ff; border-color:#79c0ff; }
 .btn.ok { background:#238636; color:#fff; border-color:#238636; }
+.btn.ok:hover { background:#2ea043; border-color:#2ea043; }
 select, input[type=text] { padding:5px 8px; border:1px solid var(--border); border-radius:6px; background:var(--panel); color:var(--text); font-size:12.5px; }
 .opt { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
 .opt label { font-size:12.5px; color:var(--muted); }
@@ -57,11 +60,11 @@ input[type=text] { width:55px; }
       📁 拖拽 JSON 文件 / 文件夹到这里
     </div>
     <div class="btn-row" style="margin-bottom:8px;">
-      <label class="btn" style="cursor:pointer;display:inline-flex;align-items:center;gap:4px">
-        📄 选择文件
+      <label class="btn" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;background:#21262d;">
+         选择文件
         <input type="file" id="fileInput" accept=".json" multiple style="display:none">
       </label>
-      <label class="btn" style="cursor:pointer;display:inline-flex;align-items:center;gap:4px">
+      <label class="btn" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;background:#21262d;">
         📂 选择文件夹
         <input type="file" id="folderInput" webkitdirectory style="display:none">
       </label>
@@ -308,8 +311,8 @@ $('downloadBtn').onclick=()=>{
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
   a.click(); URL.revokeObjectURL(a.href);
 };
-$('fileInput').onchange=e=>handleFiles(e.target.files);
-$('folderInput').onchange=e=>handleFiles(e.target.files);
+$('fileInput').onchange=e=>{handleFiles(e.target.files);e.target.value='';};
+$('folderInput').onchange=e=>{handleFiles(e.target.files);e.target.value='';};
 
 // Drop zone
 const dz=$('dropZone');
